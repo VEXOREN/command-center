@@ -110,7 +110,11 @@ Changed attributes: size,mtime,md5,sha1,sha256
 Size changed from '89' to '100'
 ```
 
-The same rule on my phone, from a later run, at the moment the test line was removed:
+Two test runs in the Wazuh dashboard, each with one edit and one removal:
+
+![Four rule 100210 alerts from the VPS agent in Wazuh](images/wazuh-fim-alerts.png)
+
+The newest of them, as it arrived on my phone (21:43 UTC is 22:43 in the dashboard):
 
 <img src="images/telegram-alert.png" alt="Telegram alert: authorized_keys changed on the VPS, level 12, rule 100210, T1098.004" width="600"/>
 
