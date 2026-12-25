@@ -16,11 +16,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Shell scripts
-        run: shellcheck scripts/*.sh
+        run: shellcheck scripts/*.sh tests/*.sh
       - name: Compose file
         run: docker compose -f stacks/uptime-kuma/compose.yaml config -q
       - name: Image pinned by digest
         run: grep -qE 'image:.*@sha256:[0-9a-f]{64}' stacks/uptime-kuma/compose.yaml
+      - name: Release checks and rollback
+        run: sudo tests/deploy_test.sh
       - name: Wazuh integration
         run: python3 -c "compile(open('wazuh/custom-telegram').read(), 'custom-telegram', 'exec')"
       - name: Wazuh rules
