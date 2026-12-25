@@ -32,6 +32,7 @@ It builds on my [Wazuh SIEM Detection Lab](https://github.com/VEXOREN/wazuh-siem
 | A site is down or its certificate is about to expire | Uptime Kuma | Telegram |
 | Kuma or the whole VPS is down | Heartbeat to healthchecks.io stops | Email |
 | A backup failed or never started | A second healthchecks.io check | Email |
+| The SIEM is offline | Uptime Kuma, TCP check on port 1514 | Telegram |
 | Someone changes `authorized_keys` | Wazuh file integrity, rule 100210 | Telegram |
 | A service account logs in from an unknown network | Wazuh, rule 100201 | Telegram |
 
@@ -194,7 +195,7 @@ sudo cc-deploy --rollback
 
 ## Next steps
 
-- [ ] Watch the SIEM port from Kuma, so a sleeping SIEM is visible
+- [x] Watch the SIEM port from Kuma, so a sleeping SIEM is visible
 - [ ] Detection for new systemd units and timers (T1543.002, T1053.006)
 - [ ] Backup storage key that cannot delete older copies
 - [ ] Review the first weeks of real SSH traffic and tune the rules
