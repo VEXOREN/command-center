@@ -110,6 +110,10 @@ Changed attributes: size,mtime,md5,sha1,sha256
 Size changed from '89' to '100'
 ```
 
+The same rule on my phone, from a later run, at the moment the test line was removed:
+
+<img src="images/telegram-alert.png" alt="Telegram alert: authorized_keys changed on the VPS, level 12, rule 100210, T1098.004" width="600"/>
+
 > [!NOTE]
 > Active Response is off. I want to know how the rules behave on real traffic before anything is allowed to block.
 
@@ -212,7 +216,7 @@ sudo cc-deploy --rollback
 ├── wazuh/                  custom rules and the Telegram integration
 ├── tests/                  release and rollback tests
 ├── docs/                   threat model, runbook, example env files
-├── images/                 animated graphics
+├── images/                 animated graphics and screenshots
 └── .github/workflows/      linting, tests, secret scanning
 ```
 
