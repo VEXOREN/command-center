@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+import json
+import sys
+import urllib.parse
+import urllib.request
+
+CONF = "/var/ossec/etc/telegram.conf"
+
+
+def main():
+    with open(CONF) as f:
+        conf = dict(line.strip().split("=", 1) for line in f if "=" in line)
+    with open(sys.argv[1], encoding="utf-8", errors="replace") as f:
+        alert = json.load(f)
+
+    rule = alert.get("rule", {})
+    data = alert.get("data", {})
+    lines = [
+        f"🚨 {rule.get('description', 'Alert')}",
+        f"Host: {alert.get('agent', {}).get('name', '?')}",
+        f"Poziom: {rule.get('level')}, regula {rule.get('id')}",
+    ]
+    mitre = rule.get("mitre", {}).get("id")
+    if mitre:
+        lines.append("MITRE: " + ", ".join(mitre))
+    if data.get("srcip"):
+        lines.append(f"IP: {data['srcip']}")
+    lines.append(f"Czas: {alert.get('timestamp', '?')}")
+    if alert.get("full_log"):
+        lines.append("\n" + alert["full_log"][:600])
+
+    body = urllib.parse.urlencode({"chat_id": conf["CHAT_ID"], "text": "\n".join(lines)}).encode()
+    urllib.request.urlopen(f"https://api.telegram.org/bot{conf['TOKEN']}/sendMessage", body, timeout=10)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:
+        print(f"custom-telegram: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(1)

@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Shell scripts
+        run: shellcheck scripts/*.sh
+      - name: Compose file
+        run: docker compose -f stacks/uptime-kuma/compose.yaml config -q
+      - name: Image pinned by digest
+        run: grep -qE 'image:.*@sha256:[0-9a-f]{64}' stacks/uptime-kuma/compose.yaml
+      - name: Wazuh integration
+        run: python3 -c "compile(open('wazuh/custom-telegram').read(), 'custom-telegram', 'exec')"
+      - name: Wazuh rules
+        run: python3 -c "import xml.etree.ElementTree as e; e.parse('wazuh/mikrus_rules.xml')"
+      - name: Secrets
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest git /repo --no-banner

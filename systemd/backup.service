@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup restic poza VPS
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/restic.env
+ExecStart=/usr/local/sbin/backup.sh
+Nice=10

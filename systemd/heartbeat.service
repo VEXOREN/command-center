@@ -1,0 +1,9 @@
+[Unit]
+Description=Heartbeat Uptime Kuma
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+EnvironmentFile=/etc/heartbeat.env
+ExecStart=/bin/sh -c 'curl -fsS -m 10 -o /dev/null http://127.0.0.1:3001/ && curl -fsS -m 10 --retry 3 -o /dev/null "$HC_URL"'

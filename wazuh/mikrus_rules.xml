@@ -1,0 +1,28 @@
+<group name="local,mikrus,">
+  <rule id="100200" level="0">
+    <if_sid>5715</if_sid>
+    <user>^zapas</user>
+    <srcip>203.0.113.0/24</srcip>
+    <description>Puls z domu, oczekiwany</description>
+  </rule>
+
+  <rule id="100201" level="12">
+    <if_sid>5715</if_sid>
+    <user>^zapas</user>
+    <description>Logowanie konta zapas spoza domu: $(srcip)</description>
+    <mitre><id>T1078</id></mitre>
+  </rule>
+
+  <rule id="100202" level="0">
+    <if_sid>5501,5502</if_sid>
+    <user>^zapas</user>
+    <description>Sesja PAM konta zapas, szum</description>
+  </rule>
+
+  <rule id="100210" level="12">
+    <if_sid>550,554</if_sid>
+    <field name="file" type="pcre2">/\.ssh/authorized_keys$</field>
+    <description>Zmiana kluczy SSH: $(file)</description>
+    <mitre><id>T1098.004</id></mitre>
+  </rule>
+</group>
